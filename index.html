@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотечная система</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><a href="index.html" class="logo">Библиотека</a></div>
+            <ul class="nav-menu">
+                <li><a href="#main" class="nav-link active" data-page="main">Главная</a></li>
+                <li><a href="#catalog" class="nav-link" data-page="catalog">Каталог</a></li>
+                <li><a href="#account" class="nav-link" data-page="account">Личный кабинет</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- главная с поиском -->
+        <section id="page-main" class="page active">
+            <div class="container">
+                <h1>Добро пожаловать в библиотеку</h1>
+                
+                <!-- Поле поиска книг -->
+                <div class="search-section">
+                    <div class="search-box">
+                        <input type="text" id="mainSearch" placeholder="Поиск книг..." class="search-input">
+                        <button onclick="searchBooks()" class="btn btn-primary">Найти</button>
+                    </div>
+                    <div class="search-hints">
+                        <span>Поиск по: названию, автору, жанру, году</span>
+                    </div>
+                </div>
+
+                <!-- популярные книги -->
+                <div class="books-grid" id="popularBooks">
+                </div>
+            </div>
+        </section>
+
+        <!-- каталог книг -->
+        <section id="page-catalog" class="page">
+            <div class="container">
+                <h1>Каталог книг</h1>
+                
+                <div class="catalog-layout">
+                    <!-- Фильтры -->
+                    <aside class="filters-sidebar">
+                        <h3>Фильтры</h3>
+                        
+                        <div class="filter-group">
+                            <label>Статус:</label>
+                            <select id="filterStatus" onchange="applyFilters()">
+                                <option value="all">Все книги</option>
+                                <option value="available">Доступна</option>
+                                <option value="taken">Выдана</option>
+                                <option value="reserved">Забронирована</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Жанр:</label>
+                            <select id="filterGenre" onchange="applyFilters()">
+                                <option value="all">Все жанры</option>
+                                <option value="fiction">Художественная</option>
+                                <option value="science">Научная</option>
+                                <option value="history">Историческая</option>
+                                <option value="fantasy">Фантастика</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Год издания:</label>
+                            <input type="number" id="filterYear" placeholder="Например: 1967" onchange="applyFilters()">
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Автор:</label>
+                            <input type="text" id="filterAuthor" placeholder="Имя автора" onchange="applyFilters()">
+                        </div>
+
+                        <button onclick="resetFilters()" class="btn btn-secondary">Сбросить фильтры</button>
+                    </aside>
+
+                    <!-- список книг -->
+                    <div class="catalog-content">
+                        <div class="books-list" id="catalogBooks">
+                            <!-- книги каталога -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- карточка книги-->
+        <section id="page-book-card" class="page">
+            <div class="container">
+                <button onclick="showPage('catalog')" class="btn btn-back">← Назад к каталогу</button>
+                
+                <div class="book-card-detail" id="bookCardDetail">
+                </div>
+            </div>
+        </section>
+
+        <!-- личный кабинет -->
+        <section id="page-account" class="page">
+            <div class="container">
+                <h1>Личный кабинет читателя</h1>
+                
+                <div class="account-layout">
+                    <!-- инфа о пользователе -->
+                    <div class="user-info">
+                        <h2>Профиль</h2>
+                        <div class="user-details">
+                            <p><strong>Имя:</strong> Воропаева Ксения</p>
+                            <p><strong>Номер билета:</strong> 12345</p>
+                            <p><strong>Email:</strong> lazurina1898@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <!-- книги -->
+                    <div class="my-books">
+                        <h2>Мои книги</h2>
+                        <div class="tabs">
+                            <button class="tab active" onclick="showTab('taken')">Выданные</button>
+                            <button class="tab" onclick="showTab('reserved')">Забронированные</button>
+                            <button class="tab" onclick="showTab('history')">История</button>
+                        </div>
+
+                        <div id="tab-taken" class="tab-content active">
+                            <div class="books-list" id="takenBooks">
+                                <!-- выданные книги -->
+                            </div>
+                        </div>
+
+                        <div id="tab-reserved" class="tab-content">
+                            <div class="books-list" id="reservedBooks">
+                                <!-- бронь книги -->
+                            </div>
+                        </div>
+
+                        <div id="tab-history" class="tab-content">
+                            <div class="books-list" id="historyBooks">
+                                <!-- история -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Библиотечная система. Все права защищены.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    background-color: rgb(241, 233, 230);
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 1px auto;
+    padding: 0 55px;
+}
+
+.navbar {
+    background: linear-gradient(135deg, #b27e56 0%, #955781 100%);
+    color: white;
+    padding: 1rem 0;
+    top: 0;
+    border-radius: 0 0 15px 15px;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.logo a {
+    text-decoration: none;
+    color: white;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 0.8rem;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 2rem;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.136);
+}
+
+.main-content {
+    min-height: calc(100vh - 200px);
+    padding: 2rem 0;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    color: #734816;
+    margin-bottom: 2rem;
+    font-size: 2.3rem;
+}
+
+h2 {
+    color: #a13a65;
+    margin-bottom: 1rem;
+}
+
+.search-section {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.137);
+    margin-bottom: 2rem;
+}
+
+.search-box {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.search-input {
+    flex: 1;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #a13a65;
+}
+
+.search-hints {
+    color: #737373;
+    font-size: 0.9rem;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.book-card {
+    background: rgb(255, 255, 255);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.133);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.book-title {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.book-author {
+    color: #a13a65;
+    margin-bottom: 0.5rem;
+}
+
+.book-year {
+    color: #858585;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.book-status {
+    display: inline-block;
+    padding: 0.5rem 6.6rem;
+    border-radius: 10px;
+    font-size: 0.90rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.status-available {
+    background: #7348163b;
+    color: #734816;
+}
+
+.status-taken {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-reserved {
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* Кнопки действий */
+.book-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.2rem 3rem;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.btn-primary {
+    background: #a13a65;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #734816;
+}
+
+.btn-secondary {
+    background: #5f534c;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #96857b;
+}
+
+.btn-success {
+    background: #a13a65;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #c9487e;
+}
+
+.btn-warning {
+    background: #dbc480;
+    color: #231a0e;
+}
+
+.btn-warning:hover {
+    background: #f5db8f;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-back {
+    margin-bottom: 1rem;
+    background: #a13a65;
+    color: white;
+}
+
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+}
+
+.filters-sidebar {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.filters-sidebar h3 {
+    margin-bottom: 1.5rem;
+    color: #a13a65;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #34302f;
+}
+
+.filter-group select,
+.filter-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid #e0e0e081;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+    outline: none;
+    border-color: #a13a65;
+}
+
+.catalog-content {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.books-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.books-list .book-card {
+    margin-bottom: 0;
+}
+
+/* Детальная карточка книги */
+.book-card-detail {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.book-detail-header {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.book-cover {
+    background: linear-gradient(135deg, #b27e56 0%, #955781 100%);
+    height: 350px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 5rem;
+}
+
+.book-detail-info h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.book-detail-info p {
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.book-description {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 5px;
+    margin: 1.5rem 0;
+}
+
+.book-detail-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.book-detail-actions .btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+}
+
+/* Личный кабинет */
+.account-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+}
+
+.user-info,
+.my-books {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.user-details p {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.user-details p:last-child {
+    border-bottom: none;
+}
+
+/* Табы */
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.tab {
+    padding: 0.8rem 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #585757;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    color: #6a6a6a;
+    border-bottom-color: #b8b8b8;
+    font-weight: 700;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.footer {
+    background: #303030;
+    color: rgb(98, 98, 98);
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.footer p {
+    margin: 0.2rem 0;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .catalog-layout,
+    .account-layout,
+    .book-detail-header {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav-menu {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+}
+
+.notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: white;
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 2000;
+    animation: slideIn 0.3s ease;
+}
+
+.notification.show {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.notification.success {
+    border-left: 4px solid #5da16c;
+}
+
+.notification.error {
+    border-left: 4px solid #b56e75;
+}
